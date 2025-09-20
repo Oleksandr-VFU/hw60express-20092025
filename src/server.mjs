@@ -54,7 +54,24 @@ app.get('/users/:userId', (req, res) => {
 
 app.put('/users/:userId', (req, res) => {
   const { userId } = req.params;
-  res.send(`Put user by Id route: ${userId}`);
+  const { name, email } = req.body;
+  
+  // Перевірка існування ресурсу
+  if (!existingUserIds.includes(userId)) {
+    return res.status(404).send('Not Found');
+  }
+  
+  // Валідація обов'язкових полів
+  if (!name || !email) {
+    return res.status(400).send('Bad Request');
+  }
+  
+  // Валідація формату email (базова)
+  if (!email.includes('@')) {
+    return res.status(400).send('Bad Request');
+  }
+  
+  res.status(200).send(`Put user by Id route: ${userId}`);
 });
 
 app.delete('/users/:userId', (req, res) => {
@@ -95,7 +112,24 @@ app.get('/articles/:articleId', (req, res) => {
 
 app.put('/articles/:articleId', (req, res) => {
   const { articleId } = req.params;
-  res.send(`Put article by Id route: ${articleId}`);
+  const { title, content } = req.body;
+  
+  // Перевірка існування ресурсу
+  if (!existingArticleIds.includes(articleId)) {
+    return res.status(404).send('Not Found');
+  }
+  
+  // Валідація обов'язкових полів
+  if (!title || !content) {
+    return res.status(400).send('Bad Request');
+  }
+  
+  // Валідація довжини title (мінімум 3 символи)
+  if (title.length < 3) {
+    return res.status(400).send('Bad Request');
+  }
+  
+  res.status(200).send(`Put article by Id route: ${articleId}`);
 });
 
 app.delete('/articles/:articleId', (req, res) => {
