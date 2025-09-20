@@ -7,16 +7,20 @@ import express from 'express';
 const app = express();
 const PORT = 3000;
 
+// Mock дані для симуляції існуючих ресурсів
+const existingUserIds = ['1', '2', '3', '123'];
+const existingArticleIds = ['1', '2', '3', '456'];
+
 // Маршрути сервера
 
 // Root route
 app.get('/', (req, res) => {
-  res.send('Get root route');
+  res.status(200).send('Get root route');
 });
 
 // Users routes
 app.get('/users', (req, res) => {
-  res.send('Get users route');
+  res.status(200).send('Get users route');
 });
 
 app.post('/users', (req, res) => {
@@ -25,7 +29,12 @@ app.post('/users', (req, res) => {
 
 app.get('/users/:userId', (req, res) => {
   const { userId } = req.params;
-  res.send(`Get user by Id route: ${userId}`);
+  
+  if (existingUserIds.includes(userId)) {
+    res.status(200).send(`Get user by Id route: ${userId}`);
+  } else {
+    res.status(404).send('Not Found');
+  }
 });
 
 app.put('/users/:userId', (req, res) => {
@@ -40,7 +49,7 @@ app.delete('/users/:userId', (req, res) => {
 
 // Articles routes
 app.get('/articles', (req, res) => {
-  res.send('Get articles route');
+  res.status(200).send('Get articles route');
 });
 
 app.post('/articles', (req, res) => {
@@ -49,7 +58,12 @@ app.post('/articles', (req, res) => {
 
 app.get('/articles/:articleId', (req, res) => {
   const { articleId } = req.params;
-  res.send(`Get article by Id route: ${articleId}`);
+  
+  if (existingArticleIds.includes(articleId)) {
+    res.status(200).send(`Get article by Id route: ${articleId}`);
+  } else {
+    res.status(404).send('Not Found');
+  }
 });
 
 app.put('/articles/:articleId', (req, res) => {
