@@ -7,6 +7,9 @@ import express from 'express';
 const app = express();
 const PORT = 3000;
 
+// Middleware для парсингу JSON
+app.use(express.json());
+
 // Mock дані для симуляції існуючих ресурсів
 const existingUserIds = ['1', '2', '3', '123'];
 const existingArticleIds = ['1', '2', '3', '456'];
@@ -24,7 +27,19 @@ app.get('/users', (req, res) => {
 });
 
 app.post('/users', (req, res) => {
-  res.send('Post users route');
+  const { name, email } = req.body;
+  
+  // Валідація обов'язкових полів
+  if (!name || !email) {
+    return res.status(400).send('Bad Request');
+  }
+  
+  // Валідація формату email (базова)
+  if (!email.includes('@')) {
+    return res.status(400).send('Bad Request');
+  }
+  
+  res.status(201).send('Post users route');
 });
 
 app.get('/users/:userId', (req, res) => {
@@ -53,7 +68,19 @@ app.get('/articles', (req, res) => {
 });
 
 app.post('/articles', (req, res) => {
-  res.send('Post articles route');
+  const { title, content } = req.body;
+  
+  // Валідація обов'язкових полів
+  if (!title || !content) {
+    return res.status(400).send('Bad Request');
+  }
+  
+  // Валідація довжини title (мінімум 3 символи)
+  if (title.length < 3) {
+    return res.status(400).send('Bad Request');
+  }
+  
+  res.status(201).send('Post articles route');
 });
 
 app.get('/articles/:articleId', (req, res) => {
