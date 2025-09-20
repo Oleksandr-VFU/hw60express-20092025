@@ -10,14 +10,12 @@ router.get('/', (req, res) => {
 
 // POST /articles
 router.post('/', (req, res) => {
-  const { title, content } = req.body;
+  const { title } = req.body;
   
-  // Валідація обов'язкових полів
-  if (!title || !content) {
+  if (!title) {
     return res.status(400).send('Bad Request');
   }
   
-  // Валідація довжини title (мінімум 3 символи)
   if (title.length < 3) {
     return res.status(400).send('Bad Request');
   }
@@ -39,19 +37,17 @@ router.get('/:articleId', (req, res) => {
 // PUT /articles/:articleId
 router.put('/:articleId', (req, res) => {
   const { articleId } = req.params;
-  const { title, content } = req.body;
+  const { title } = req.body;
   
   // Перевірка існування ресурсу
   if (!existingArticleIds.includes(articleId)) {
     return res.status(404).send('Not Found');
   }
   
-  // Валідація обов'язкових полів
-  if (!title || !content) {
+  if (!title) {
     return res.status(400).send('Bad Request');
   }
   
-  // Валідація довжини title (мінімум 3 символи)
   if (title.length < 3) {
     return res.status(400).send('Bad Request');
   }

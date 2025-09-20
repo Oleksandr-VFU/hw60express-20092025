@@ -12,13 +12,13 @@ router.get('/', (req, res) => {
 router.post('/', (req, res) => {
   const { name, email } = req.body;
   
-  // Валідація обов'язкових полів
-  if (!name || !email) {
+  // Валідація обов'язкових полів - якщо email не надано
+  if (!name) {
     return res.status(400).send('Bad Request');
   }
   
-  // Валідація формату email (базова)
-  if (!email.includes('@')) {
+  // Валідація формату email тільки якщо email надано
+  if (email && !email.includes('@')) {
     return res.status(400).send('Bad Request');
   }
   
@@ -46,13 +46,13 @@ router.put('/:userId', (req, res) => {
     return res.status(404).send('Not Found');
   }
   
-  // Валідація обов'язкових полів
-  if (!name || !email) {
+  // Валідація обов'язкових полів - якщо email не надано
+  if (!name) {
     return res.status(400).send('Bad Request');
   }
   
-  // Валідація формату email (базова)
-  if (!email.includes('@')) {
+  // Валідація формату email тільки якщо email надано
+  if (email && !email.includes('@')) {
     return res.status(400).send('Bad Request');
   }
   
