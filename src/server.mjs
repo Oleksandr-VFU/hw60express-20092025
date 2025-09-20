@@ -76,7 +76,14 @@ app.put('/users/:userId', (req, res) => {
 
 app.delete('/users/:userId', (req, res) => {
   const { userId } = req.params;
-  res.send(`Delete user by Id route: ${userId}`);
+  
+  // Перевірка існування ресурсу
+  if (!existingUserIds.includes(userId)) {
+    return res.status(404).send('Not Found');
+  }
+  
+  // Успішне видалення - 204 No Content (без тіла відповіді)
+  res.status(204).send();
 });
 
 // Articles routes
@@ -134,7 +141,14 @@ app.put('/articles/:articleId', (req, res) => {
 
 app.delete('/articles/:articleId', (req, res) => {
   const { articleId } = req.params;
-  res.send(`Delete article by Id route: ${articleId}`);
+  
+  // Перевірка існування ресурсу
+  if (!existingArticleIds.includes(articleId)) {
+    return res.status(404).send('Not Found');
+  }
+  
+  // Успішне видалення - 204 No Content (без тіла відповіді)
+  res.status(204).send();
 });
 
 // Запускаємо сервер
