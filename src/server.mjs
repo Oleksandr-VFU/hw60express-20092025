@@ -151,6 +151,19 @@ app.delete('/articles/:articleId', (req, res) => {
   res.status(204).send();
 });
 
+// Глобальні обробники помилок
+
+// Обробка неіснуючих маршрутів (404)
+app.use((req, res) => {
+  res.status(404).send('Not Found');
+});
+
+// Глобальна обробка помилок (500)
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send('Internal Server Error');
+});
+
 // Запускаємо сервер
 const server = app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
